@@ -1,0 +1,37 @@
+graph LR
+    subgraph OME["OME: спостережувані елементи"]
+        printer["3D-принтер<br/>Klipper MCU + Moonraker"]
+        sensors["Датчики ADXL345, SHT31,<br/>філамент, розетка"]
+    end
+    subgraph DCE["DCE: збирання даних"]
+        edge["Edge-агент<br/>(EdgeGateway)"]
+        broker["Брокер Eclipse Mosquitto<br/>(MqttBroker)"]
+    end
+    subgraph DTE["DTE: цифровий двійник"]
+        conn["З’єднання Ditto + валідація<br/>(DittoConnection, DataValidator)"]
+        twin["Служба двійників Eclipse Ditto<br/>(TwinService)"]
+        tsdb["InfluxDB + Telegraf<br/>(TimeSeriesStore)"]
+        analytics["Служба аналітики<br/>(AnalyticsService)"]
+    end
+    subgraph UE["UE: користувач"]
+        web["Вебподання three.js<br/>(WebView)"]
+        grafana["Панелі Grafana<br/>(Dashboard)"]
+        journal["Лабораторний журнал друку"]
+    end
+    sec["Наскрізні служби: TLS, ACL, політики Ditto, OIDC<br/>(SecurityServices)"]
+
+    printer -->|"Moonraker WebSocket: стан, температури"| edge
+    sensors -->|"I²C / SPI / MQTT"| edge
+    edge -->|"MQTT 5, TLS, QoS 1: printer/{id}/telemetry"| broker
+    broker -->|"MQTT підписка"| conn
+    conn -->|"Ditto Protocol: modify features"| twin
+    broker -->|"MQTT підписка"| tsdb
+    broker -->|"MQTT підписка"| analytics
+    analytics -->|"події збоїв, звіти"| twin
+    analytics -->|"звіт друку (REST)"| journal
+    twin -->|"HTTP / WebSocket API"| web
+    tsdb -->|"Flux-запити"| grafana
+    tsdb -->|"історія для звітів"| analytics
+    sec -.->|"автентифікація, авторизація"| broker
+    sec -.-> twin
+    sec -.-> web

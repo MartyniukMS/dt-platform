@@ -1,0 +1,42 @@
+graph TB
+    subgraph LAB["Зона 1: принтерна (VLAN лабораторії)"]
+        subgraph PRN["3D-принтер"]
+            mcu["Плата Klipper MCU<br/>термістори, мотори"]
+        end
+        subgraph RPI["Raspberry Pi 4 (2 ГБ ОЗП)"]
+            klipper["Klipper host + Moonraker"]
+            edge["Edge-агент (Python, systemd)<br/>буфер SQLite 10 хв"]
+        end
+        acc["ADXL345 (SPI)"]
+        sht["SHT31 (I²C)"]
+        plug["Розумна розетка (Wi-Fi)"]
+    end
+    subgraph SRV["Зона 2: сервер кафедри (VM 4 vCPU, 8 ГБ, Docker Compose)"]
+        nginx["nginx: TLS 1.3, OIDC"]
+        mosq["Eclipse Mosquitto :8883"]
+        ditto["Eclipse Ditto<br/>(gateway, things, connectivity, policies)"]
+        mongo["MongoDB (стан Ditto)"]
+        telegraf["Telegraf"]
+        influx["InfluxDB 2"]
+        an["Служба аналітики (Python)"]
+        graf["Grafana"]
+    end
+    subgraph USR["Зона 3: користувачі (мережа університету)"]
+        browser["Браузер: вебподання three.js"]
+    end
+
+    mcu -->|"USB"| klipper
+    klipper -->|"WebSocket localhost"| edge
+    acc --> edge
+    sht --> edge
+    plug -->|"MQTT TLS"| mosq
+    edge -->|"MQTT TLS :8883"| mosq
+    mosq --> ditto
+    ditto --> mongo
+    mosq --> telegraf --> influx
+    mosq --> an
+    an --> ditto
+    influx --> graf
+    nginx --> ditto
+    nginx --> graf
+    browser -->|"HTTPS / WSS :443"| nginx
