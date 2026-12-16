@@ -1,7 +1,8 @@
 # Платформа цифрового двійника лабораторного 3D-принтера
 
 Комплексна робота з дисципліни «Архітектури імерсивних систем та платформ цифрових двійників»
-(ЛР 1–4). Цей репозиторій містить ЛР 1 — архітектурний опис і модель системи.
+(ЛР 1–4). Цей репозиторій містить ЛР 1 (архітектурний опис і модель системи) та ЛР 2
+(розгорнута платформа: інформаційна модель, канал телеметрії, синхронізація стану).
 
 ## Об’єкт
 
@@ -68,3 +69,27 @@ dt-platform/
 | Наскрізна затримка (NFR-02) | 450 мс середня, ≈ 630 мс p95 > 500 мс → гіпотеза Г-01 |
 | Гіпотеза Г-01 | push через WebSocket Ditto: 450 → 260 мс (−42 %) |
 | Трасовність | Cт = Cв = 100 % (14 вимог) |
+
+## ЛР 2: платформа цифрового двійника
+
+Стенд: Eclipse Ditto 3.9.7, Mosquitto 2, InfluxDB 2, Grafana, nginx (`web`, порт 8090).
+
+```
+git clone --branch 3.9.7 --depth 1 https://github.com/eclipse-ditto/ditto.git platform/ditto
+cd platform && docker compose up -d && cd ..
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Windows
+```
+
+| Крок | Команда | Результат |
+|---|---|---|
+| Двійник | створення політики й примірника з `twin/` (див. `docs/information-model.md`) | `org.pzks:printer-1`, 6 функціональних блоків за WoT TM |
+| Онтологія | `python twin/check_ontology.py` | HermiT: узгоджена, виведено `partOf` |
+| Канал | `python platform/connection.py`, `python emulator/emulator.py --rate 1` | з’єднання `mqtt-telemetry`, стан у Ditto, подання http://localhost:8090/ui/ |
+| Історія | `python sync/historian.py` (окремий термінал), `python sync/storage.py setup` | InfluxDB `twin` (7 діб) і `twin_1m` (12 міс.), дашборд Grafana http://localhost:3000 |
+| Узгодженість | `python emulator/emulator.py --rate 10 --count 300`, `python sync/consistency.py` | 300/300, p95 = 19 мс |
+| Навантаження | `locust -f load/locustfile.py --headless --csv results/locust --html results/locust.html`, `python load/analyze.py` | «коліно» ≈ 220…240 повідомлень/с на двійник |
+| Масштабованість | `python load/multi_twin.py --twins 10` | 1 → 10 принтерів: p95 −8 % |
+| Обсяг | `python sync/storage.py fill --days 7`, `python sync/storage.py measure` | ≈ 319 МБ на принтер ≤ 1 ГБ |
+
+Звіти занять: `docs/platform.md`, `docs/information-model.md`, `docs/telemetry.md`,
+`docs/sync.md`; рішення — `docs/adr/0004-vybir-platformy.md`; результати — `results/`.
