@@ -2,3 +2,6 @@
 platform/ditto/
 __pycache__/
 results/historian.log
+scene/node_modules/
+scene/tiles/
+session/node_modules/

@@ -1,0 +1,22 @@
+{
+  "thing": "org.pzks:printer-1",
+  "unit": "printer-1",
+  "bindings": [
+    { "node": "hotend", "feature": "thermal", "property": "hotend",
+      "title": "Температура хотенда", "unit": "°C", "min": 20, "max": 250 },
+    { "node": "bed", "feature": "thermal", "property": "bed",
+      "title": "Температура столу", "unit": "°C", "min": 20, "max": 110 },
+    { "node": "extruder", "feature": "feeder", "property": "flowRate",
+      "title": "Подача філаменту", "unit": "мм/с", "min": 0, "max": 6 },
+    { "node": "psu", "feature": "power", "property": "power",
+      "title": "Споживана потужність", "unit": "Вт", "min": 0, "max": 400 }
+  ],
+  "motion": {
+    "feature": "motion",
+    "head": ["carriage", "hotend", "extruder", "fan"],
+    "beam": ["x-beam"],
+    "bed": ["bed"],
+    "center": [125, 105],
+    "comment": "x, y, z у мм принтера → зсув елементів у м сцени: голівка (x, y), балка X (y), стіл (−z)"
+  }
+}
