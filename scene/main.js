@@ -23,6 +23,7 @@ const VIEWS = {                           // [положення камери, �
   hall: [[10, 12, 10], [0, 0.5, 0]],             // лабораторія згори
   path: [[1.0, 1.5, 1.0], [0, 1.2, 0]],          // поруч із траєкторією друку
   far: [[100, 60, 100], [0, 0, 0]],              // будівля здалеку
+  row: [[3, 3.2, 1.5], [-5, 0.9, -4]],          // ряд принтерів 1–4 (заняття 3)
 };
 const [eye, look] = VIEWS[params.get('view')] ?? VIEWS.hall;
 export const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.05, 4000);

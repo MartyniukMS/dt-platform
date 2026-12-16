@@ -24,6 +24,33 @@ services:
       - ../ui:/usr/share/nginx/html/ui:ro
       - ../scene:/usr/share/nginx/html/scene:ro
 
+  # Сервер сеансу ЛР 3 і бот-учасник. Працюють у Linux-контейнері: модель мережі
+  # (затримки 1…60 мс) потребує таймерів з роздільністю ≈ 1 мс, а Node.js у Windows
+  # спрацьовує не частіше ніж раз на 15,6 мс. Запуск: docker compose --profile session up -d
+  session:
+    image: node:22-alpine
+    profiles: [session]
+    working_dir: /app/session
+    command: node server.js
+    ports: ["127.0.0.1:8091:8091"]
+    volumes:
+      - ../session:/app/session:ro
+      - ../scene/shared.js:/app/scene/shared.js:ro
+      - ../results:/app/results
+
+  bot:
+    image: node:22-alpine
+    profiles: [session]
+    depends_on: [session]
+    restart: on-failure
+    working_dir: /app/session
+    command: node bot.js
+    environment:
+      SESSION_HOST: session
+    volumes:
+      - ../session:/app/session:ro
+      - ../scene/shared.js:/app/scene/shared.js:ro
+
   influxdb:
     image: influxdb:2.9
     ports: ["127.0.0.1:8086:8086"]

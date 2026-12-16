@@ -1,0 +1,12 @@
+{
+  "type": "report",
+  "profile": "lan",
+  "mode": "interp",
+  "d_int_ms": 51,
+  "rtt_p50_ms": 4,
+  "delay_p50_ms": 78,
+  "delay_p95_ms": 100,
+  "off_max_m": 0.002,
+  "starved_pct": 5.4,
+  "frames": 8352
+}
