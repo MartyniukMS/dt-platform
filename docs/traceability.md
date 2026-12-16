@@ -20,6 +20,8 @@
 | NFR-04 | ≤ 1 ГБ на принтер на рік | InfluxDB `tsdb : TimeSeriesStore` | `StorageSizeTest` — розмір бази через 7 діб, екстраполяція | ЛР 2 |
 | NFR-05 | ε ≤ 0,1 %, обрив 10 хв без втрат | Edge-агент `edge : EdgeGateway` (буфер SQLite, QoS 1) | `OutageTest` — розрив мережі на 10 хв, підрахунок seq | ЛР 2 |
 | NFR-06 | TLS 1.2+, 0 анонімних з’єднань | Наскрізні служби `security : SecurityServices` | `SecurityScanTest` — nmap, спроба анонімного підключення до брокера та API | ЛР 3 |
+| NFR-07 | Цілісність: тег HMAC, номер, час | Наскрізні служби `security : SecurityServices` (перевіряльник `security/verifier.py`) | `IntegrityTest` — модульні тести умови прийому, тест підробки, атаки 4–6 | ЛР 4 |
+| NFR-08 | Автентифікація пристроїв, права на топіки | Брокер `broker : MqttBroker` (mTLS, `platform/acl`) | `DeviceAuthTest` — атаки 1–2, журнал брокера | ЛР 4 |
 
 ## Результати перевірок ЛР 2
 

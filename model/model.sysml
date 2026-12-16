@@ -269,6 +269,12 @@ package PrinterTwin {
             requirement <'NFR-06'> channelSecurity {
                 doc /* TLS 1.2+ на всіх каналах поза Pi, 0 анонімних з’єднань */
             }
+            requirement <'NFR-07'> telemetryIntegrity {
+                doc /* Тег HMAC-SHA-256, умова прийому: підроблене, повторене чи застаріле повідомлення не змінює стан (ЛР 4) */
+            }
+            requirement <'NFR-08'> deviceAuthentication {
+                doc /* Взаємний TLS, CN сертифіката — ім’я MQTT, запис лише у власний топік (ЛР 4) */
+            }
         }
     }
 
@@ -293,6 +299,8 @@ package PrinterTwin {
         satisfy dataValidation      by lab.platform.dittoConn.validator;
         satisfy roleAccess          by lab.platform.security;
         satisfy channelSecurity     by lab.platform.security;
+        satisfy telemetryIntegrity  by lab.platform.security;
+        satisfy deviceAuthentication by lab.platform.broker;
     }
 
     // ------------------------------------------------------------------
@@ -315,5 +323,7 @@ package PrinterTwin {
         verification def ValidationTest         { objective { verify dataValidation; } }
         verification def AccessControlTest      { objective { verify roleAccess; } }
         verification def SecurityScanTest       { objective { verify channelSecurity; } }
+        verification def IntegrityTest          { objective { verify telemetryIntegrity; } }    // ЛР 4
+        verification def DeviceAuthTest         { objective { verify deviceAuthentication; } }  // ЛР 4
     }
 }

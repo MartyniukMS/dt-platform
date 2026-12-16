@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph field["Зона поля (SL-T 2): принтер, Raspberry Pi"]
+        sensor["Датчики й edge-агент printer-1<br/>(емулятор): сертифікат printer-1,<br/>ключ HMAC, seq, ts"]
+    end
+    subgraph exchange["Зона обміну (SL-T 2)"]
+        broker["Mosquitto, порт 8883<br/>взаємний TLS, файл прав acl"]
+    end
+    subgraph platform["Зона платформи (SL-T 2)"]
+        verifier["Перевіряльник<br/>тег HMAC, умова (1)"]
+        ditto["Eclipse Ditto:<br/>двійник printer-1"]
+        history["Історик, InfluxDB"]
+        session["Сервер сеансу 3D-сцени"]
+        rejected[("results/rejected.csv")]
+    end
+    subgraph users["Зона користувачів (SL-T 1)"]
+        ui["Вебподання, 3D-сцена,<br/>Grafana"]
+    end
+    attacker(["Порушник:<br/>без сертифіката, чужий сертифікат,<br/>підміна, відтворення"])
+
+    sensor -->|"П1: telemetry, mTLS, тег"| broker
+    broker -->|"П2: telemetry, mTLS"| verifier
+    verifier -->|"П3: verified, mTLS"| broker
+    verifier -->|"відхилені"| rejected
+    broker -->|"П4: verified, mTLS"| ditto
+    ditto -->|"П5: SSE"| history
+    ditto -->|"П6: HTTP і SSE через web (лише читання)"| ui
+    ui <-->|"П7: WebSocket, пози й позначки"| session
+    attacker -.->|"атаки 1–6"| broker
+
+    classDef zone fill:#f7f7f7,stroke:#555,stroke-dasharray: 6 4
+    class field,exchange,platform,users zone
+    style attacker fill:#fde2e1,stroke:#c62828

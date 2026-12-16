@@ -1,0 +1,9 @@
+# Права на топіки. Ім’я користувача (%u) — CN клієнтського сертифіката
+pattern write pzks/%u/telemetry
+
+user verifier
+topic read pzks/+/telemetry
+topic write pzks/+/verified
+
+user ditto
+topic read pzks/+/verified

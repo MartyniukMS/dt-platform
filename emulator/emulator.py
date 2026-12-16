@@ -3,6 +3,8 @@
 Запуск з кореня репозиторію: python emulator/emulator.py --rate 1
 Емулює цикл «нагрівання → друк по шарах» і публікує відліки у форматі пристрою
 (короткі назви полів, код стану, 0/1 для філаменту) в тему pzks/<ім’я>/telemetry з QoS 1.
+ЛР 4: канал — взаємний TLS (сертифікат <ім’я>), кожне повідомлення має тег HMAC
+(поле mac), а номери seq продовжуються між запусками (emulator/seq.txt).
 Кожне повідомлення записується також у results/source.csv — «істина джерела»,
 з якою порівнюють стан двійника.
 """
@@ -13,9 +15,8 @@ import math
 import random
 import time
 
-import paho.mqtt.client as mqtt
+from secure import connect, first_seq, load_key, sign
 
-BROKER, PORT = "localhost", 1883
 STATES = {"off": 0, "idle": 1, "heating": 2, "printing": 3,
           "paused": 4, "finished": 5, "error": 6}   # коди стану в пристрої
 HOTEND_TARGET, BED_TARGET = 210.0, 60.0
@@ -70,22 +71,21 @@ def main():
     args = ap.parse_args()
 
     topic = f"pzks/{args.name}/telemetry"
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-    client.connect(BROKER, PORT)
-    client.loop_start()
+    client, key = connect(args.name), load_key(args.name)
     print(f"Публікація в {topic}, {args.rate} повідомл./с. Ctrl+C — зупинка")
 
-    period, seq, start, info = 1 / args.rate, 0, time.time(), None
+    period, start, info = 1 / args.rate, time.time(), None
     next_time = start
+    first = seq = first_seq()
     with open("results/source.csv", "w", newline="") as f:
         log = csv.writer(f)
         log.writerow(["seq", "ts", *sample(0).keys()])
         try:
-            while args.count == 0 or seq < args.count:
+            while args.count == 0 or seq - first < args.count:
                 seq += 1
                 now = time.time()
                 msg = {"seq": seq, "ts": int(now * 1000), **sample(now - start)}
-                info = client.publish(topic, json.dumps(msg), qos=1)
+                info = client.publish(topic, json.dumps(sign(key, topic, msg)), qos=1)
                 log.writerow(msg.values())
                 next_time += period
                 time.sleep(max(0.0, next_time - time.time()))
@@ -95,8 +95,7 @@ def main():
         info.wait_for_publish(timeout=5)   # дочекатися PUBACK останнього повідомлення
     client.loop_stop()
     client.disconnect()
-    print(f"Надіслано повідомлень: {seq}")
-
+    print(f"Надіслано повідомлень: {seq - first}")
 
 if __name__ == "__main__":
     main()

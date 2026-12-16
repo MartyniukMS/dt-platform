@@ -11,6 +11,11 @@ DEVOPS = ("devops", "foobar")  # облікові дані DevOps за замо�
 conn = json.loads((HERE / "connection.json").read_text(encoding="utf-8"))
 script = (HERE / "mapping.js").read_text(encoding="utf-8")
 conn["mappingDefinitions"]["telemetry"]["options"]["incomingScript"] = script
+certs = HERE / "certs"   # сертифікат і ключ платформи — не в JSON (ЛР 4)
+conn["ca"] = (certs / "ca.crt").read_text()
+conn["credentials"] = {"type": "client-cert",
+                       "cert": (certs / "ditto.crt").read_text(),
+                       "key": (certs / "ditto.key").read_text()}
 r = requests.put(URL, json=conn, auth=DEVOPS, timeout=30)
 print(r.status_code, r.text[:300])
 status = requests.get(URL + "/status", auth=DEVOPS, timeout=30).json()

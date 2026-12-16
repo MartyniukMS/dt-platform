@@ -5,3 +5,9 @@ results/historian.log
 scene/node_modules/
 scene/tiles/
 session/node_modules/
+platform/certs/*.key
+platform/certs/*.srl
+security/keys/
+emulator/seq.txt
+.pytest_cache/
+results/verifier.log

@@ -5,7 +5,7 @@ var STATES = ["off", "idle", "heating", "printing", "paused", "finished", "error
 
 function mapToDittoProtocolMsg(headers, textPayload, bytePayload, contentType) {
   var m = JSON.parse(textPayload);
-  var name = headers["mqtt.topic"].split("/")[1];   // pzks/<name>/telemetry
+  var name = headers["mqtt.topic"].split("/")[1];   // pzks/<name>/verified (ЛР 4: після перевіряльника)
   var features = {
     thermal: { properties: { hotend: m.th, bed: m.tb, chamberTemp: m.tc, chamberHumidity: m.rh } },
     motion:  { properties: { x: m.x, y: m.y, z: m.z, speed: m.v, vibration: m.vib } },

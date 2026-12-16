@@ -7,6 +7,8 @@
 Створює двійники org.pzks:printer-2…N (політика й примірник з twin/), підписується на
 зміни всіх через SSE і публікує стан кожного принтера раз на секунду. Порівнює p95
 затримки для 1 і для N двійників; ціль NFR-03 — зростання не більш ніж на 30 %.
+ЛР 4: кожен принтер публікує зі своїм сертифікатом і ключем HMAC (sh security/pki.sh),
+перевіряльник має працювати.
 """
 import argparse
 import json
@@ -15,8 +17,12 @@ import threading
 import time
 from pathlib import Path
 
-import paho.mqtt.client as mqtt
+import sys
+
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "emulator"))
+from secure import connect, first_seq, load_key, sign  # noqa: E402
 
 API = "http://localhost:8080/api/2"
 AUTH = ("ditto", "ditto")
@@ -59,10 +65,9 @@ def run(names, seconds, rate=1.0):
     threading.Thread(target=listen, daemon=True).start()
     ready.wait(10)
     time.sleep(1)
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-    client.connect("localhost", 1883)
-    client.loop_start()
-    seq, t0 = 0, time.time()
+    clients = {n: (connect(n), load_key(n)) for n in names}   # пристрій — свій сертифікат
+    first = seq = first_seq()
+    t0 = time.time()
     period = 1 / rate
     for k in range(int(seconds * rate)):
         for i, n in enumerate(names):          # рівномірно розподілити в межах періоду
@@ -70,11 +75,15 @@ def run(names, seconds, rate=1.0):
             time.sleep(max(0.0, target - time.time()))
             seq += 1
             msg = {"seq": seq, "ts": int(time.time() * 1000), **MSG}
-            client.publish(f"pzks/{n}/telemetry", json.dumps(msg), qos=1)
+            client, key = clients[n]
+            topic = f"pzks/{n}/telemetry"
+            client.publish(topic, json.dumps(sign(key, topic, msg)), qos=1)
     time.sleep(2)
     stop.set()
-    client.loop_stop()
-    client.disconnect()
+    for client, _ in clients.values():
+        client.loop_stop()
+        client.disconnect()
+    seq -= first
     d = sorted(delays)
     return {"twins": len(names), "sent": seq, "received": len(d),
             "p50_ms": round(statistics.median(d)), "p95_ms": round(d[max(0, round(0.95 * len(d)) - 1)])}
