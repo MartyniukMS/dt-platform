@@ -21,18 +21,21 @@ Implementation**.
 | `model/model.sysml` | Повна модель: порти, блоки (part def) і їхні зв’язки, стани принтера, дія `ProcessSample`, вимоги FR/NFR за доменами ISO 23247, `satisfy`, `verify` |
 | `model/model.ipynb` | Блокнот JupyterLab (ядро SysML) з моделлю та командами `%viz` |
 | `model/check_traceability.py` | Перевірка ідентифікаторів вимог і покриття Cт, Cв |
-| `model/export/` | Діаграми моделі: `structure.svg` (BDD), `interconnection.svg` (IBD), `states.svg`, `activity.svg`, `requirements.svg` |
+| `model/export/model.html` | Виконаний блокнот Pilot, експортований у HTML (модель + діаграми `%viz`) |
+| `model/export/pilot-*.svg` | Діаграми, згенеровані SysML v2 Pilot 0.64.0: `pilot-tree-structure` (BDD), `pilot-interconnection` (IBD), `pilot-states`, `pilot-action`, `pilot-requirements` |
+| `model/export/*.svg` (інші) | Ті самі подання, відтворені в Mermaid для звіту |
 
 ## Як переглянути
 
 1. **Документацію** — Markdown-файли в `docs/` (GitHub/VS Code показують таблиці), діаграми
    подань — `docs/diagrams/*.svg`.
-2. **Модель у Pilot** — встановіть SysML v2 Pilot (Java 21+, Miniconda, `install.bat`), запустіть
-   `jupyter lab`, відкрийте `model/model.ipynb` і виконайте всі комірки. Діаграми генеруються
-   командами `%viz --view=tree|interconnection|state|action`. Експорт —
+2. **Модель у Pilot** — SysML v2 Pilot 0.64.0 (реліз 2026-10), Java 21+, conda-середовище
+   `sysml`: `conda activate sysml`, потім `jupyter lab`, відкрийте `model/model.ipynb` і
+   виконайте всі комірки. Модель компілюється без помилок. Діаграми генеруються командами
+   `%viz --view=tree|interconnection|state|action`. Експорт —
    *File → Save and Export Notebook As → HTML* у `model/export/model.html`.
-3. **Без Pilot** — відкрийте SVG у `model/export/`. Вони згенеровані з `.mmd`-файлів, які
-   вручну відтворюють структуру моделі. Перегенерувати:
+3. **Без Pilot** — відкрийте `model/export/model.html` або SVG у `model/export/`. Mermaid-копії
+   перегенерувати:
    `cd model/export && for f in *.mmd; do npx -y @mermaid-js/mermaid-cli -i $f -o ${f%.mmd}.svg; done`
 4. **Розрахунки** — `python docs/latency.py` (затримка й гіпотеза Г-01),
    `python model/check_traceability.py` (Cт = Cв = 100 %).

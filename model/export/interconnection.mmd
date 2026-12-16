@@ -2,7 +2,7 @@ graph LR
     subgraph platform["platform : TwinPlatform"]
         edge["edge : EdgeGateway"]
         broker["broker : MqttBroker"]
-        conn["connection : DittoConnection<br/>(validator : DataValidator)"]
+        conn["dittoConn : DittoConnection<br/>(validator : DataValidator)"]
         twin["twin : TwinService"]
         tsdb["tsdb : TimeSeriesStore"]
         an["analytics : AnalyticsService"]

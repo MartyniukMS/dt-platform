@@ -10,26 +10,28 @@ package PrinterTwin {
     // Дані та порти
     // ------------------------------------------------------------------
     package Interfaces {
-        attribute def Sample {
+        item def Sample {
             doc /* Відлік сигналу реєстру S01–S10: id, значення, мітка часу tдж, номер seq */
             attribute signalId : String;
             attribute value : Real;
             attribute tSource : Real;   // мс від епохи
             attribute seq : Integer;
         }
-        attribute def TwinState {
+        item def TwinState {
             doc /* Повідомлений стан двійника: значення ознак, ревізія, час оновлення */
             attribute revision : Integer;
             attribute tUpdated : Real;
         }
 
+        item def PrintReport { doc /* Звіт друку FR-06 */ }
+
         port def KlipperApiPort  { out item status : Sample; }        // Moonraker WebSocket
         port def SensorBusPort   { out item raw : Sample; }           // I2C / SPI
         port def MqttPort        { out item telemetry : Sample; }     // MQTT 5 + TLS
         port def DittoProtocolPort { out item modify : TwinState; }   // Ditto Protocol
-        port def TwinApiPort     { out item state : TwinState; }      // HTTP / WebSocket API
+        port def TwinApiPort     { out item twinState : TwinState; }      // HTTP / WebSocket API
         port def HistoryPort     { out item series : Sample; }        // Flux-запити
-        port def ReportPort      { out item report : String; }        // REST, звіт друку
+        port def ReportPort      { out item report : PrintReport; }        // REST, звіт друку
     }
 
     // ------------------------------------------------------------------
@@ -115,7 +117,7 @@ package PrinterTwin {
             doc /* Платформа цифрового двійника лабораторного 3D-принтера */
             part edge : EdgeGateway;
             part broker : MqttBroker;
-            part connection : DittoConnection;
+            part dittoConn : DittoConnection;
             part twin : TwinService;
             part tsdb : TimeSeriesStore;
             part analytics : AnalyticsService;
@@ -124,10 +126,10 @@ package PrinterTwin {
             part security : SecurityServices;
 
             connect edge.mqttOut to broker.mqttIn;
-            connect broker.mqttOut to connection.mqttIn;
+            connect broker.mqttOut to dittoConn.mqttIn;
             connect broker.mqttOut to tsdb.mqttIn;
             connect broker.mqttOut to analytics.mqttIn;
-            connect connection.dittoOut to twin.dittoIn;
+            connect dittoConn.dittoOut to twin.dittoIn;
             connect analytics.eventsOut to twin.dittoIn;
             connect tsdb.history to analytics.historyIn;
             connect tsdb.history to dashboard.historyIn;
@@ -280,7 +282,7 @@ package PrinterTwin {
         satisfy telemetryIngest     by lab.platform.edge;
         satisfy channelReliability  by lab.platform.edge;
         satisfy reportedState       by lab.platform.twin;
-        satisfy syncLatency         by lab.platform.connection;
+        satisfy syncLatency         by lab.platform.dittoConn;
         satisfy scalability         by lab.platform.broker;
         satisfy tieredHistory       by lab.platform.tsdb;
         satisfy storageBudget       by lab.platform.tsdb;
@@ -288,7 +290,7 @@ package PrinterTwin {
         satisfy printReport         by lab.platform.analytics;
         satisfy webView             by lab.platform.web;
         satisfy endToEndLatency     by lab.platform.web;
-        satisfy dataValidation      by lab.platform.connection.validator;
+        satisfy dataValidation      by lab.platform.dittoConn.validator;
         satisfy roleAccess          by lab.platform.security;
         satisfy channelSecurity     by lab.platform.security;
     }

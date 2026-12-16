@@ -28,7 +28,7 @@ graph LR
     edge["«part» edge : EdgeGateway"] -.->|satisfy| FR01
     edge -.->|satisfy| NFR05
     twin["«part» twin : TwinService"] -.->|satisfy| FR02
-    conn["«part» connection : DittoConnection"] -.->|satisfy| NFR01
+    conn["«part» dittoConn : DittoConnection"] -.->|satisfy| NFR01
     broker["«part» broker : MqttBroker"] -.->|satisfy| NFR03
     tsdb["«part» tsdb : TimeSeriesStore"] -.->|satisfy| FR03
     tsdb -.->|satisfy| NFR04
