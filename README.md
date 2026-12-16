@@ -1,8 +1,10 @@
 # Платформа цифрового двійника лабораторного 3D-принтера
 
 Комплексна робота з дисципліни «Архітектури імерсивних систем та платформ цифрових двійників»
-(ЛР 1–4). Цей репозиторій містить ЛР 1 (архітектурний опис і модель системи) та ЛР 2
-(розгорнута платформа: інформаційна модель, канал телеметрії, синхронізація стану).
+(ЛР 1–4): архітектурний опис і модель системи (ЛР 1), розгорнута платформа з каналом
+телеметрії та історією (ЛР 2), 3D-подання і спільна сцена (ЛР 3), захищений канал,
+верифікація, експеримент, оцінка ресурсів і дорожня карта (ЛР 4). Підсумок —
+`docs/summary.md`; розгортання з нуля — розділ «Відтворення з нуля» наприкінці.
 
 ## Об’єкт
 
@@ -46,17 +48,20 @@ Implementation**.
 ```
 dt-platform/
 ├── README.md
-├── model/                 # SysML v2: model.sysml, model.ipynb, check_traceability.py
-│   └── export/            # діаграми моделі (SVG)
-└── docs/
-    ├── requirements.md    # об’єкт, класифікація, сторони, реєстр сигналів, FR, NFR, подання
-    ├── sources.md         # 6 наукових джерел (2021–2023) + порівняльна таблиця
-    ├── iso23247-mapping.md# категорії OME, відповідність, покриття C = 89 %
-    ├── latency.md         # ділянки, L = 450 мс, p95, гіпотеза Г-01
-    ├── latency.py
-    ├── traceability.md    # матриця, Cт = Cв = 100 %
-    ├── adr/               # 0001 сховище, 0002 транспорт і платформа, 0003 периферія
-    └── diagrams/          # context, components, deployment, dataflow (.mmd + .svg)
+├── model/        # SysML v2: model.sysml, model.ipynb, check_traceability.py; export/ — діаграми
+├── docs/         # звіти ЛР 1–4, adr/ (0001–0005), diagrams/
+├── platform/     # docker-compose, Mosquitto (mTLS, ACL), з’єднання й відображення Ditto, nginx, Grafana
+├── twin/         # модель типу (WoT TM), політика, примірник, онтологія
+├── emulator/     # емулятор принтера, secure.py — mTLS і тег HMAC
+├── security/     # pki.sh, verifier.py, attack.py
+├── sync/         # історик, сховище, перевірка узгодженості
+├── load/         # Locust, multi_twin
+├── scene/        # 3D-сцена three.js, моделі, інструменти
+├── session/      # сервер сеансу WebSocket, бот
+├── ui/           # вебподання ЛР 2
+├── tests/        # pytest: модульні, інтеграційні, безпеки; outage.py
+├── experiment/   # експеримент Г-01
+└── results/      # виміряні результати
 ```
 
 ## Ключові результати
@@ -68,7 +73,7 @@ dt-platform/
 | Синхронізація (NFR-01) | 200 мс ≤ 250 мс |
 | Наскрізна затримка (NFR-02) | 450 мс середня, ≈ 630 мс p95 > 500 мс → гіпотеза Г-01 |
 | Гіпотеза Г-01 | push через WebSocket Ditto: 450 → 260 мс (−42 %) |
-| Трасовність | Cт = Cв = 100 % (14 вимог) |
+| Трасовність | Cт = Cв = 100 % (16 вимог після ЛР 4) |
 
 ## ЛР 2: платформа цифрового двійника
 
@@ -93,3 +98,84 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Window
 
 Звіти занять: `docs/platform.md`, `docs/information-model.md`, `docs/telemetry.md`,
 `docs/sync.md`; рішення — `docs/adr/0004-vybir-platformy.md`; результати — `results/`.
+
+## ЛР 3: 3D-подання і спільна сцена
+
+Сцена three.js з LOD і 3D Tiles (`scene/`), бюджет продуктивності, сервер сеансу на WebSocket
+(`session/`). Сцена: http://localhost:8090/scene/ (`?name=…` — учасник спільного сеансу).
+Звіти — `docs/scene.md`, `docs/performance.md`, `docs/multiuser.md`, `docs/adr/0005-*.md`.
+
+## ЛР 4: захист, верифікація, ресурси
+
+| Що | Де |
+|---|---|
+| Модель загроз (DFD, STRIDE, зони, атаки, залишкові ризики) | `docs/threat-model.md` |
+| Центр сертифікації, ACL, перевіряльник, атаки | `security/pki.sh`, `platform/acl`, `security/verifier.py`, `security/attack.py` |
+| План V&V і результати тестів | `docs/vv-plan.md`, `tests/`, `results/tests.xml` |
+| Експеримент Г-01 (опитування проти push) | `docs/experiment.md`, `experiment/`, `results/experiment.*` |
+| Ресурси, TCO, ризики | `docs/resources.md` |
+| Дорожня карта, TRL, кінець підтримки залежностей | `docs/roadmap.md` |
+| Підсумок і план доповіді | `docs/summary.md` |
+
+## Відтворення з нуля
+
+Перевірено на Windows 10 + Git Bash, Docker Desktop 28, Python 3.12, Node.js 22, OpenSSL 3.
+Команди виконуються з кореня репозиторію в Git Bash. У Linux замість `.venv/Scripts/` пишіть
+`.venv/bin/`. Закриті ключі, ключі HMAC і `emulator/seq.txt` у репозиторії немає: їх
+створюють кроки 2 і 9.
+
+```sh
+# 1. Код і Eclipse Ditto (конфігурація розгортання береться з репозиторію Ditto)
+git clone <url-репозиторію> dt-platform && cd dt-platform
+git clone --branch 3.9.7 --depth 1 https://github.com/eclipse-ditto/ditto.git platform/ditto
+
+# 2. Сертифікати (CA, брокер, printer-1..10, verifier, ditto) і ключі HMAC
+sh security/pki.sh
+
+# 3. Python-оточення і модульні тести (стенд не потрібен)
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/python -m pytest tests/test_unit.py          # 13 passed
+
+# 4. Залежності сцени й сервера сеансу, тайли сцени
+(cd scene && npm ci && node tools/make-tiles.mjs)
+(cd session && npm ci)
+
+# 5. Стенд (Ditto ≈ 2 хв до готовності; --profile session — сервер сеансу ЛР 3)
+(cd platform && docker compose --profile session up -d)
+
+# 6. Двійник: політика й примірник
+API=http://127.0.0.1:8080/api/2
+curl -u ditto:ditto -X PUT -H "Content-Type: application/json" --data @twin/policy.json $API/policies/org.pzks:printer-1
+curl -u ditto:ditto -X PUT -H "Content-Type: application/json" --data @twin/printer-1.json $API/things/org.pzks:printer-1
+
+# 7. З’єднання Ditto з брокером (mTLS) і сховище історії
+.venv/Scripts/python platform/connection.py                # «Стан з’єднання: open»
+.venv/Scripts/python sync/storage.py setup
+
+# 8. Перевіряльник і історик — у двох окремих терміналах
+.venv/Scripts/python security/verifier.py
+.venv/Scripts/python sync/historian.py
+
+# 9. Дані й перевірки
+.venv/Scripts/python emulator/emulator.py --rate 10 --count 300
+.venv/Scripts/python sync/consistency.py                   # 300/300, p95 ≈ 20–30 мс
+.venv/Scripts/python security/attack.py                    # 6 атак, двійник не змінено
+.venv/Scripts/python -m pytest -v -rP                       # 21 passed, 2 xfailed
+
+# 10. Експеримент Г-01 (≈ 11 хв) і аналіз
+.venv/Scripts/python experiment/run.py
+.venv/Scripts/python experiment/analyze.py
+```
+
+**Перевірка відтворюваності (16.12.2026).** Кроки 1–9 виконано на свіжому клоні в
+окремому каталозі, з новими сертифікатами й порожнім стенд-сховищем. Результат: 13
+модульних тестів пройдено; «Стан з’єднання: open»; узгодженість 300/300, 0 утрат, p95 41 мс;
+атаки 1–6 не змінили двійник; повний pytest — 21 passed, 2 xfailed за 39 с; сцена й тайли
+віддаються (HTTP 200).
+
+Подання: http://localhost:8090/ui/ (вебподання), http://localhost:8090/scene/ (3D-сцена),
+http://localhost:3000 (Grafana). Системні перевірки, що тривають довше або зупиняють
+складники: `python tests/outage.py` (зупиняє брокер на 60 с), `python load/multi_twin.py
+--twins 10 --seconds 60`, `node scene/tools/view-check.cjs 25` (потрібен Puppeteer,
+шлях — у змінній `PUP`). Подробиці й очікувані результати — `docs/vv-plan.md`.
