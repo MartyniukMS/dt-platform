@@ -1,0 +1,6 @@
+paho-mqtt
+requests
+influxdb-client
+locust
+matplotlib
+owlready2
