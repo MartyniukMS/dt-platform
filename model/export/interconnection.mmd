@@ -1,0 +1,25 @@
+graph LR
+    subgraph platform["platform : TwinPlatform"]
+        edge["edge : EdgeGateway"]
+        broker["broker : MqttBroker"]
+        conn["connection : DittoConnection<br/>(validator : DataValidator)"]
+        twin["twin : TwinService"]
+        tsdb["tsdb : TimeSeriesStore"]
+        an["analytics : AnalyticsService"]
+        web["web : WebView"]
+        dash["dashboard : Dashboard"]
+    end
+    printer["printer : Printer3D"]
+    journal["journal : LabJournal"]
+    printer -->|"api → klipperIn"| edge
+    printer -->|"sensors → sensorIn"| edge
+    edge -->|"mqttOut → mqttIn"| broker
+    broker -->|"mqttOut → mqttIn"| conn
+    broker -->|"mqttOut → mqttIn"| tsdb
+    broker -->|"mqttOut → mqttIn"| an
+    conn -->|"dittoOut → dittoIn"| twin
+    an -->|"eventsOut → dittoIn"| twin
+    tsdb -->|"history → historyIn"| an
+    tsdb -->|"history → historyIn"| dash
+    twin -->|"api → apiIn"| web
+    an -->|"reportOut → reportIn"| journal

@@ -1,0 +1,11 @@
+flowchart TB
+    start(("start")) --> receive["receive<br/>з’єднання Ditto отримує MQTT"]
+    receive --> map["mapFormat<br/>JSON → Ditto Protocol"]
+    map --> validate["validate<br/>DataValidator: тип, одиниці, діапазон"]
+    validate --> d{"isValid?"}
+    d -->|"так"| order["checkOrder<br/>відкинути дублікат / застарілий seq"]
+    d -->|"ні"| rej["logRejected<br/>журнал якості даних"]
+    order --> upd["updateState<br/>TwinService: ознака, ревізія + 1"]
+    upd --> notify["notifyView<br/>подія → WebView"]
+    notify --> done1(("done"))
+    rej --> done2(("done"))

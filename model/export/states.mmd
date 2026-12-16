@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> off
+    off --> idle : PowerOn
+    idle --> heating : HeatCommand
+    heating --> printing : TargetReached
+    printing --> paused : PauseCommand
+    paused --> printing : ResumeCommand
+    printing --> finished : PrintFinished
+    finished --> heating : HeatCommand
+    heating --> error : FaultDetected
+    printing --> error : FaultDetected
+    paused --> error : FaultDetected
+    error --> idle : Reset

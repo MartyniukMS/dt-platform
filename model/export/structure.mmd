@@ -1,0 +1,89 @@
+classDiagram
+    direction TB
+    class LabSystem {
+        <<part def>>
+    }
+    class Printer3D {
+        <<part def>>
+        +port api : KlipperApiPort
+        +port sensors : SensorBusPort
+    }
+    class TwinPlatform {
+        <<part def>>
+    }
+    class LabJournal {
+        <<part def>>
+        +port reportIn ~ReportPort
+    }
+    class EdgeGateway {
+        <<part def>>
+        DCE
+        bufferSeconds = 600
+        vibrationRateHz = 800
+        +port klipperIn ~KlipperApiPort
+        +port sensorIn ~SensorBusPort
+        +port mqttOut : MqttPort
+    }
+    class MqttBroker {
+        <<part def>>
+        DCE
+        +port mqttIn ~MqttPort
+        +port mqttOut : MqttPort
+    }
+    class DittoConnection {
+        <<part def>>
+        DTE доступ
+        +port mqttIn ~MqttPort
+        +port dittoOut : DittoProtocolPort
+    }
+    class DataValidator {
+        <<part def>>
+        наскрізна якість даних
+    }
+    class TwinService {
+        <<part def>>
+        DTE функціонування
+        +port dittoIn ~DittoProtocolPort
+        +port api : TwinApiPort
+    }
+    class TimeSeriesStore {
+        <<part def>>
+        DTE доступ
+        +port mqttIn ~MqttPort
+        +port history : HistoryPort
+    }
+    class AnalyticsService {
+        <<part def>>
+        DTE застосунки
+        +port mqttIn
+        +port historyIn
+        +port eventsOut
+        +port reportOut
+    }
+    class WebView {
+        <<part def>>
+        UE
+        +port apiIn ~TwinApiPort
+    }
+    class Dashboard {
+        <<part def>>
+        UE
+        +port historyIn ~HistoryPort
+    }
+    class SecurityServices {
+        <<part def>>
+        наскрізна захищеність
+    }
+    LabSystem *-- Printer3D : printer
+    LabSystem *-- TwinPlatform : platform
+    LabSystem *-- LabJournal : journal
+    TwinPlatform *-- EdgeGateway : edge
+    TwinPlatform *-- MqttBroker : broker
+    TwinPlatform *-- DittoConnection : connection
+    TwinPlatform *-- TwinService : twin
+    TwinPlatform *-- TimeSeriesStore : tsdb
+    TwinPlatform *-- AnalyticsService : analytics
+    TwinPlatform *-- WebView : web
+    TwinPlatform *-- Dashboard : dashboard
+    TwinPlatform *-- SecurityServices : security
+    DittoConnection *-- DataValidator : validator

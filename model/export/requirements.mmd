@@ -1,0 +1,44 @@
+graph LR
+    subgraph DCE["DCE: збирання даних"]
+        FR01["«requirement» FR-01<br/>telemetryIngest"]
+        NFR05["«requirement» NFR-05<br/>channelReliability"]
+    end
+    subgraph DTEo["DTE: функціонування та керування"]
+        FR02["«requirement» FR-02<br/>reportedState"]
+        NFR01["«requirement» NFR-01<br/>syncLatency ≤ 250 мс p95"]
+        NFR03["«requirement» NFR-03<br/>scalability ≤ +30 %"]
+    end
+    subgraph DTEr["DTE: доступ до ресурсів та обмін"]
+        FR03["«requirement» FR-03<br/>tieredHistory"]
+        NFR04["«requirement» NFR-04<br/>storageBudget ≤ 1 ГБ"]
+    end
+    subgraph DTEa["DTE: застосунки та служби"]
+        FR05["«requirement» FR-05<br/>faultDetection"]
+        FR06["«requirement» FR-06<br/>printReport"]
+    end
+    subgraph UE["UE: користувач"]
+        FR04["«requirement» FR-04<br/>webView"]
+        NFR02["«requirement» NFR-02<br/>endToEndLatency ≤ 500 мс p95"]
+    end
+    subgraph X["Наскрізна сутність"]
+        FR07["«requirement» FR-07<br/>dataValidation"]
+        FR08["«requirement» FR-08<br/>roleAccess"]
+        NFR06["«requirement» NFR-06<br/>channelSecurity"]
+    end
+    edge["«part» edge : EdgeGateway"] -.->|satisfy| FR01
+    edge -.->|satisfy| NFR05
+    twin["«part» twin : TwinService"] -.->|satisfy| FR02
+    conn["«part» connection : DittoConnection"] -.->|satisfy| NFR01
+    broker["«part» broker : MqttBroker"] -.->|satisfy| NFR03
+    tsdb["«part» tsdb : TimeSeriesStore"] -.->|satisfy| FR03
+    tsdb -.->|satisfy| NFR04
+    an["«part» analytics : AnalyticsService"] -.->|satisfy| FR05
+    an -.->|satisfy| FR06
+    web["«part» web : WebView"] -.->|satisfy| FR04
+    web -.->|satisfy| NFR02
+    val["«part» validator : DataValidator"] -.->|satisfy| FR07
+    sec["«part» security : SecurityServices"] -.->|satisfy| FR08
+    sec -.->|satisfy| NFR06
+    t1["«verification» SyncLatencyTest"] -.->|verify| NFR01
+    t2["«verification» EndToEndLatencyTest (Г-01)"] -.->|verify| NFR02
+    t3["«verification» LoadTest"] -.->|verify| NFR03
