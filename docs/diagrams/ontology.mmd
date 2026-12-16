@@ -1,0 +1,27 @@
+graph LR
+    subgraph C["Класи (rdfs:subClassOf — пунктир)"]
+        Asset["Asset<br/>Актив"]
+        Sensor["Sensor<br/>Датчик"]
+        OP["ObservableProperty<br/>Спостережувана величина"]
+        Lab["Laboratory"] -.-> Asset
+        Prn["Printer3D"] -.-> Asset
+        Hot["Hotend / HeatedBed /<br/>Toolhead / Extruder / Chamber"] -.-> Asset
+        Th["Thermistor / Accelerometer /<br/>FilamentSensor / ClimateSensor /<br/>PowerMeter / MotionController"] -.-> Sensor
+        Q["HotendTemperature … PrintProgress<br/>(12 класів = @type у моделях TM)"] -.-> OP
+    end
+    Asset -->|"hasPart (транзитивна) / partOf"| Asset
+    Asset -->|hasSensor| Sensor
+    Sensor -->|observes| OP
+    note["Asset, Sensor і ObservableProperty<br/>не перетинаються (AllDisjointClasses)"]
+
+    subgraph I["Індивіди примірника org.pzks:printer-1"]
+        lab["lab-3d"] -->|hasPart| p1["printer-1<br/>serialNo = PRN-2024-0031"]
+        p1 -->|hasPart| h1["hotend-1"]
+        p1 -->|hasPart| t1["toolhead-1"]
+        t1 -->|hasPart| e1["extruder-1"]
+        h1 -->|hasSensor| th["th-hotend<br/>samplingRate = 2.0"]
+        th -->|observes| ht["hotendTemp-1<br/>signalId = S01"]
+        t1 -->|hasSensor| ad["adxl-1<br/>samplingRate = 800"]
+        ad -->|observes| vb["vibration-1<br/>signalId = S07"]
+        p1 -.->|"partOf (виведено HermiT)"| lab
+    end

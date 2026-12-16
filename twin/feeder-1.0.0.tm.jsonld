@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": "tm:ThingModel",
+  "title": "Подача філаменту",
+  "version": {
+    "model": "1.0.0"
+  },
+  "properties": {
+    "flowRate": {
+      "@type": "prn:FilamentFlowRate",
+      "title": "Швидкість подачі філаменту",
+      "type": "number",
+      "unit": "qudt:MilliM-PER-SEC",
+      "minimum": 0,
+      "maximum": 15,
+      "observable": true
+    },
+    "filamentPresent": {
+      "@type": "prn:FilamentPresence",
+      "title": "Наявність філаменту",
+      "type": "boolean",
+      "observable": true
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": [
+    "tm:ThingModel",
+    "prn:Printer3D"
+  ],
+  "title": "Лабораторний 3D-принтер FDM",
+  "version": {
+    "model": "1.0.0"
+  },
+  "links": [
+    {
+      "rel": "tm:submodel",
+      "instanceName": "thermal",
+      "href": "http://web/twin/thermal-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    },
+    {
+      "rel": "tm:submodel",
+      "instanceName": "motion",
+      "href": "http://web/twin/motion-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    },
+    {
+      "rel": "tm:submodel",
+      "instanceName": "feeder",
+      "href": "http://web/twin/feeder-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    },
+    {
+      "rel": "tm:submodel",
+      "instanceName": "power",
+      "href": "http://web/twin/power-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    },
+    {
+      "rel": "tm:submodel",
+      "instanceName": "job",
+      "href": "http://web/twin/job-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    },
+    {
+      "rel": "tm:submodel",
+      "instanceName": "sync",
+      "href": "http://web/twin/sync-1.0.0.tm.jsonld",
+      "type": "application/tm+json"
+    }
+  ],
+  "actions": {
+    "acknowledge-alarm": {
+      "title": "Квитувати тривогу",
+      "input": {
+        "type": "string",
+        "title": "Хто квитує"
+      }
+    },
+    "request-report": {
+      "title": "Сформувати звіт друку",
+      "input": {
+        "type": "string",
+        "title": "Ідентифікатор друку"
+      }
+    }
+  },
+  "properties": {
+    "manufacturer": {
+      "title": "Виробник",
+      "type": "string",
+      "readOnly": true
+    },
+    "model": {
+      "title": "Модель принтера",
+      "type": "string",
+      "readOnly": true
+    },
+    "serialNo": {
+      "title": "Заводський номер",
+      "type": "string",
+      "readOnly": true
+    },
+    "nozzleDiameter": {
+      "title": "Діаметр сопла",
+      "type": "number",
+      "unit": "qudt:MilliM",
+      "minimum": 0.1,
+      "maximum": 1.2,
+      "readOnly": true
+    },
+    "buildVolume": {
+      "title": "Робоча зона X × Y × Z",
+      "type": "string",
+      "readOnly": true
+    },
+    "laboratory": {
+      "title": "Лабораторія",
+      "description": "Зв’язок partOf: ідентифікатор двійника лабораторії",
+      "type": "string",
+      "readOnly": true
+    }
+  }
+}

@@ -1,0 +1,148 @@
+@prefix :     <http://example.org/printer#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/printer> a owl:Ontology ;
+    rdfs:label "Онтологія лабораторного 3D-принтера"@uk ;
+    rdfs:comment "Класи збігаються зі значеннями @type у моделях WoT TM (twin/*.tm.jsonld)"@uk .
+
+#################################################################
+#  Класи верхнього рівня та їхня неперетинність
+#################################################################
+
+:Asset a owl:Class ;
+    rdfs:label "Актив"@uk ;
+    rdfs:comment "Фізичний об’єкт або його складова частина"@uk .
+:Sensor a owl:Class ;
+    rdfs:label "Датчик"@uk .
+:ObservableProperty a owl:Class ;
+    rdfs:label "Спостережувана величина"@uk .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Asset :Sensor :ObservableProperty ) .
+
+#################################################################
+#  Активи
+#################################################################
+
+:Laboratory a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Лабораторія"@uk .
+:Printer3D  a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "3D-принтер FDM"@uk .
+:Hotend     a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Хотенд"@uk .
+:HeatedBed  a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Нагрівний стіл"@uk .
+:Toolhead   a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Друкувальна голівка"@uk .
+:Extruder   a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Екструдер"@uk .
+:Chamber    a owl:Class ; rdfs:subClassOf :Asset ; rdfs:label "Закрита камера"@uk .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Laboratory :Printer3D :Hotend :HeatedBed :Toolhead :Extruder :Chamber ) .
+
+#################################################################
+#  Датчики
+#################################################################
+
+:Thermistor        a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Термістор"@uk .
+:Accelerometer     a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Акселерометр"@uk .
+:FilamentSensor    a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Датчик філаменту"@uk .
+:ClimateSensor     a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Датчик температури й вологості"@uk .
+:PowerMeter        a owl:Class ; rdfs:subClassOf :Sensor ; rdfs:label "Вимірювач потужності"@uk .
+:MotionController  a owl:Class ; rdfs:subClassOf :Sensor ;
+    rdfs:label "Планувальник руху Klipper (програмне джерело)"@uk .
+
+#################################################################
+#  Спостережувані величини (значення @type у моделях TM)
+#################################################################
+
+:HotendTemperature  a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Температура хотенда"@uk .
+:BedTemperature     a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Температура столу"@uk .
+:ChamberTemperature a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Температура в камері"@uk .
+:ChamberHumidity    a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Вологість у камері"@uk .
+:ToolheadPosition   a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Положення голівки"@uk .
+:ToolheadSpeed      a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Швидкість голівки"@uk .
+:VibrationRMS       a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Вібрація (СКЗ)"@uk .
+:FilamentFlowRate   a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Швидкість подачі філаменту"@uk .
+:FilamentPresence   a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Наявність філаменту"@uk .
+:PowerConsumption   a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Споживана потужність"@uk .
+:PrintState         a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Стан друку"@uk .
+:PrintProgress      a owl:Class ; rdfs:subClassOf :ObservableProperty ; rdfs:label "Прогрес друку"@uk .
+
+#################################################################
+#  Властивості-зв’язки
+#################################################################
+
+:hasPart a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "має частину"@uk ;
+    rdfs:domain :Asset ; rdfs:range :Asset ; owl:inverseOf :partOf .
+:partOf a owl:ObjectProperty ;
+    rdfs:label "є частиною"@uk .
+:hasSensor a owl:ObjectProperty ;
+    rdfs:label "має датчик"@uk ;
+    rdfs:domain :Asset ; rdfs:range :Sensor .
+:observes a owl:ObjectProperty ;
+    rdfs:label "спостерігає"@uk ;
+    rdfs:domain :Sensor ; rdfs:range :ObservableProperty .
+
+#################################################################
+#  Властивості-дані
+#################################################################
+
+:serialNo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "заводський номер"@uk ;
+    rdfs:domain :Asset ; rdfs:range xsd:string .
+:samplingRate a owl:DatatypeProperty ;
+    rdfs:label "частота опитування, Гц"@uk ;
+    rdfs:domain :Sensor ; rdfs:range xsd:decimal .
+:signalId a owl:DatatypeProperty ;
+    rdfs:label "ідентифікатор сигналу реєстру ЛР 1"@uk ;
+    rdfs:domain :ObservableProperty ; rdfs:range xsd:string .
+
+#################################################################
+#  Індивіди (примірник org.pzks:printer-1)
+#################################################################
+
+:lab-3d a owl:NamedIndividual , :Laboratory ;
+    rdfs:label "Лабораторія адитивного виробництва (org.pzks:lab-3d)"@uk ;
+    :hasPart :printer-1 .
+
+:printer-1 a owl:NamedIndividual , :Printer3D ;
+    rdfs:label "Принтер org.pzks:printer-1"@uk ;
+    :serialNo "PRN-2024-0031" ;
+    :hasPart :hotend-1 , :bed-1 , :toolhead-1 , :chamber-1 ;
+    :hasSensor :plug-1 , :klipper-1 .
+
+:toolhead-1 a owl:NamedIndividual , :Toolhead ;
+    :hasPart :extruder-1 ;
+    :hasSensor :adxl-1 .
+:extruder-1 a owl:NamedIndividual , :Extruder ;
+    :hasSensor :fil-1 .
+:hotend-1  a owl:NamedIndividual , :Hotend ;    :hasSensor :th-hotend .
+:bed-1     a owl:NamedIndividual , :HeatedBed ; :hasSensor :th-bed .
+:chamber-1 a owl:NamedIndividual , :Chamber ;   :hasSensor :sht-1 .
+
+:th-hotend a owl:NamedIndividual , :Thermistor ;    :samplingRate 2.0 ;  :observes :hotendTemp-1 .
+:th-bed    a owl:NamedIndividual , :Thermistor ;    :samplingRate 0.5 ;  :observes :bedTemp-1 .
+:klipper-1 a owl:NamedIndividual , :MotionController ; :samplingRate 10.0 ;
+    :observes :position-1 , :speed-1 , :printState-1 , :progress-1 .
+:adxl-1    a owl:NamedIndividual , :Accelerometer ; :samplingRate 800.0 ; :observes :vibration-1 .
+:fil-1     a owl:NamedIndividual , :FilamentSensor ; :samplingRate 2.0 ;
+    :observes :flow-1 , :filament-1 .
+:sht-1     a owl:NamedIndividual , :ClimateSensor ; :samplingRate 0.1 ;
+    :observes :chamberTemp-1 , :chamberRh-1 .
+:plug-1    a owl:NamedIndividual , :PowerMeter ;    :samplingRate 1.0 ;  :observes :power-1 .
+
+:hotendTemp-1  a owl:NamedIndividual , :HotendTemperature ;  :signalId "S01" .
+:bedTemp-1     a owl:NamedIndividual , :BedTemperature ;     :signalId "S02" .
+:position-1    a owl:NamedIndividual , :ToolheadPosition ;   :signalId "S03" .
+:speed-1       a owl:NamedIndividual , :ToolheadSpeed ;      :signalId "S04" .
+:flow-1        a owl:NamedIndividual , :FilamentFlowRate ;   :signalId "S05" .
+:filament-1    a owl:NamedIndividual , :FilamentPresence ;   :signalId "S06" .
+:vibration-1   a owl:NamedIndividual , :VibrationRMS ;       :signalId "S07" .
+:chamberTemp-1 a owl:NamedIndividual , :ChamberTemperature ; :signalId "S08" .
+:chamberRh-1   a owl:NamedIndividual , :ChamberHumidity ;    :signalId "S08" .
+:power-1       a owl:NamedIndividual , :PowerConsumption ;   :signalId "S09" .
+:printState-1  a owl:NamedIndividual , :PrintState ;         :signalId "S10" .
+:progress-1    a owl:NamedIndividual , :PrintProgress ;      :signalId "S10" .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :lab-3d :printer-1 :toolhead-1 :extruder-1 :hotend-1 :bed-1 :chamber-1 ) .

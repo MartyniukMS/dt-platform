@@ -4,3 +4,4 @@ influxdb-client
 locust
 matplotlib
 owlready2
+rdflib

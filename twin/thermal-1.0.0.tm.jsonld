@@ -1,0 +1,52 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": "tm:ThingModel",
+  "title": "Теплова підсистема",
+  "version": {
+    "model": "1.0.0"
+  },
+  "properties": {
+    "hotend": {
+      "@type": "prn:HotendTemperature",
+      "title": "Температура хотенда",
+      "type": "number",
+      "unit": "qudt:DEG_C",
+      "minimum": 0,
+      "maximum": 300,
+      "observable": true
+    },
+    "bed": {
+      "@type": "prn:BedTemperature",
+      "title": "Температура столу",
+      "type": "number",
+      "unit": "qudt:DEG_C",
+      "minimum": 0,
+      "maximum": 120,
+      "observable": true
+    },
+    "chamberTemp": {
+      "@type": "prn:ChamberTemperature",
+      "title": "Температура в камері",
+      "type": "number",
+      "unit": "qudt:DEG_C",
+      "minimum": 0,
+      "maximum": 60,
+      "observable": true
+    },
+    "chamberHumidity": {
+      "@type": "prn:ChamberHumidity",
+      "title": "Відносна вологість у камері",
+      "type": "number",
+      "unit": "qudt:PERCENT",
+      "minimum": 0,
+      "maximum": 100,
+      "observable": true
+    }
+  }
+}

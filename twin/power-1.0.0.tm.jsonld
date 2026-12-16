@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": "tm:ThingModel",
+  "title": "Електроживлення",
+  "version": {
+    "model": "1.0.0"
+  },
+  "properties": {
+    "power": {
+      "@type": "prn:PowerConsumption",
+      "title": "Споживана потужність",
+      "type": "number",
+      "unit": "qudt:W",
+      "minimum": 0,
+      "maximum": 400,
+      "observable": true
+    }
+  }
+}

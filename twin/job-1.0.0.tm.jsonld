@@ -1,0 +1,49 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": "tm:ThingModel",
+  "title": "Завдання друку",
+  "version": {
+    "model": "1.0.0"
+  },
+  "properties": {
+    "state": {
+      "@type": "prn:PrintState",
+      "title": "Стан друку",
+      "type": "string",
+      "enum": [
+        "off",
+        "idle",
+        "heating",
+        "printing",
+        "paused",
+        "finished",
+        "error"
+      ],
+      "observable": true,
+      "default": "off"
+    },
+    "layer": {
+      "@type": "prn:PrintProgress",
+      "title": "Поточний шар",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1100,
+      "observable": true
+    },
+    "progress": {
+      "@type": "prn:PrintProgress",
+      "title": "Прогрес друку",
+      "type": "number",
+      "unit": "qudt:PERCENT",
+      "minimum": 0,
+      "maximum": 100,
+      "observable": true
+    }
+  }
+}

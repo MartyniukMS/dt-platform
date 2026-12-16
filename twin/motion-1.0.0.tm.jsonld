@@ -1,0 +1,61 @@
+{
+  "@context": [
+    "https://www.w3.org/2022/wot/td/v1.1",
+    {
+      "qudt": "http://qudt.org/vocab/unit/",
+      "prn": "http://example.org/printer#"
+    }
+  ],
+  "@type": "tm:ThingModel",
+  "title": "Кінематика голівки",
+  "version": {
+    "model": "1.0.0"
+  },
+  "properties": {
+    "x": {
+      "@type": "prn:ToolheadPosition",
+      "title": "Положення X",
+      "type": "number",
+      "unit": "qudt:MilliM",
+      "minimum": 0,
+      "maximum": 250,
+      "observable": true
+    },
+    "y": {
+      "@type": "prn:ToolheadPosition",
+      "title": "Положення Y",
+      "type": "number",
+      "unit": "qudt:MilliM",
+      "minimum": 0,
+      "maximum": 210,
+      "observable": true
+    },
+    "z": {
+      "@type": "prn:ToolheadPosition",
+      "title": "Положення Z",
+      "type": "number",
+      "unit": "qudt:MilliM",
+      "minimum": 0,
+      "maximum": 220,
+      "observable": true
+    },
+    "speed": {
+      "@type": "prn:ToolheadSpeed",
+      "title": "Швидкість голівки",
+      "type": "number",
+      "unit": "qudt:MilliM-PER-SEC",
+      "minimum": 0,
+      "maximum": 300,
+      "observable": true
+    },
+    "vibration": {
+      "@type": "prn:VibrationRMS",
+      "title": "Вібрація голівки (СКЗ, модуль за 3 осями)",
+      "type": "number",
+      "unit": "qudt:M-PER-SEC2",
+      "minimum": 0,
+      "maximum": 50,
+      "observable": true
+    }
+  }
+}

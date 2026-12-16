@@ -1,0 +1,12 @@
+{
+  "definition": "http://web/twin/printer-fdm-1.0.0.tm.jsonld",
+  "policyId": "org.pzks:printer-1",
+  "attributes": {
+    "manufacturer": "Кафедральна майстерня",
+    "model": "FDM-250 (Klipper)",
+    "serialNo": "PRN-2024-0031",
+    "nozzleDiameter": 0.4,
+    "buildVolume": "250 × 210 × 220 мм",
+    "laboratory": "org.pzks:lab-3d"
+  }
+}
