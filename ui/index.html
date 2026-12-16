@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Двійник лабораторного 3D-принтера</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; background: #f4f6f9; color: #14202e; }
+  h1 { margin: 0 0 4px; font-size: 26px; } h1 small { color: #5a6a7a; font-weight: 400; font-size: 16px; }
+  .meta { margin: 0 0 16px; color: #33414f; }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .card, .panel { background: #fff; border-radius: 8px; padding: 12px 14px; }
+  .name { color: #5a6a7a; font-size: 14px; }
+  .value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fresh { color: #1a7f37; } .late { color: #b58100; } .stale { color: #c62828; }
+  .state { display: inline-block; padding: 2px 10px; border-radius: 12px; background: #e3ecf7; font-weight: 600; }
+  .panel h2 { font-size: 15px; margin: 0 0 8px; color: #5a6a7a; font-weight: 500; }
+  svg { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>Лабораторний 3D-принтер <small id="thing"></small></h1>
+<p class="meta">Стан друку: <span class="state" id="state">—</span> ·
+  давність даних: <b id="age">—</b> · повідомлення № <span id="seq">—</span></p>
+<div class="layout">
+  <div class="grid" id="grid"></div>
+  <div class="panel">
+    <h2>Положення голівки (вид зверху, стіл 250 × 210 мм)</h2>
+    <svg viewBox="-5 -5 260 220" id="bed">
+      <rect x="0" y="0" width="250" height="210" fill="#eef2f6" stroke="#9aa7b4"/>
+      <rect x="40" y="40" width="170" height="130" fill="none" stroke="#c4cdd6" stroke-dasharray="4 3"/>
+      <polyline id="trail" fill="none" stroke="#6b8fb8" stroke-width="1.5" points=""/>
+      <circle id="head" r="5" fill="#d9480f" cx="-20" cy="-20"/>
+    </svg>
+    <p class="name">Z = <b id="z">—</b> мм · шар <b id="layer">—</b></p>
+  </div>
+</div>
+<script>
+const THING = "org.pzks:printer-1";
+const SIGNALS = [   // feature, властивість, назва, одиниця, знаків після коми
+  ["thermal", "hotend", "Температура хотенда", "°C", 1],
+  ["thermal", "bed", "Температура столу", "°C", 1],
+  ["thermal", "chamberTemp", "Температура в камері", "°C", 1],
+  ["thermal", "chamberHumidity", "Вологість у камері", "%", 0],
+  ["motion", "speed", "Швидкість голівки", "мм/с", 0],
+  ["motion", "vibration", "Вібрація (СКЗ)", "м/с²", 2],
+  ["feeder", "flowRate", "Подача філаменту", "мм/с", 2],
+  ["feeder", "filamentPresent", "Філамент", "", 0],
+  ["power", "power", "Потужність", "Вт", 0],
+  ["job", "progress", "Прогрес друку", "%", 1],
+];
+const $ = id => document.getElementById(id);
+const state = {};          // кеш останнього відомого стану: feature → властивості
+let sourceTs = 0;          // час останнього відліку на джерелі, мс
+const trail = [];
+
+$("thing").textContent = THING;
+for (const [f, p, name, unit] of SIGNALS) {
+  $("grid").insertAdjacentHTML("beforeend",
+    `<div class="card"><div class="name">${name}${unit ? ", " + unit : ""}</div>` +
+    `<div class="value" id="${f}-${p}">—</div></div>`);
+}
+
+function apply(features) {               // зливає зміну в кеш останнього відомого стану
+  for (const [f, block] of Object.entries(features)) {
+    state[f] = { ...(state[f] ?? {}), ...(block.properties ?? {}) };
+  }
+  const sync = state.sync;
+  if (sync?.ts) sourceTs = sync.ts;
+  const m = state.motion;
+  if (m?.x !== undefined && (trail.length === 0 || trail.at(-1)[0] !== m.x || trail.at(-1)[1] !== m.y)) {
+    trail.push([m.x, m.y]); if (trail.length > 40) trail.shift();
+  }
+}
+
+function render() {                       // подання з власною частотою, 4 рази на секунду
+  for (const [f, p, , , digits] of SIGNALS) {
+    const v = state[f]?.[p];
+    if (v === undefined) continue;
+    $(`${f}-${p}`).textContent = typeof v === "boolean" ? (v ? "є" : "НЕМАЄ") : v.toFixed(digits);
+  }
+  if (state.job) { $("state").textContent = state.job.state; $("layer").textContent = state.job.layer; }
+  if (state.sync) $("seq").textContent = state.sync.seq;
+  const m = state.motion;
+  if (m) {
+    $("head").setAttribute("cx", m.x); $("head").setAttribute("cy", 210 - m.y);
+    $("trail").setAttribute("points", trail.map(([x, y]) => `${x},${210 - y}`).join(" "));
+    $("z").textContent = m.z.toFixed(2);
+  }
+  if (!sourceTs) return;
+  const age = (Date.now() - sourceTs) / 1000;   // давність даних
+  $("age").textContent = `${age.toFixed(1)} с`;
+  $("age").className = age < 2 ? "fresh" : age < 10 ? "late" : "stale";
+}
+
+fetch(`/api/2/things/${THING}`).then(r => r.json()).then(t => apply(t.features ?? {}));
+const events = new EventSource(`/api/2/things?ids=${THING}&fields=features`);
+events.onmessage = e => { if (e.data) apply(JSON.parse(e.data).features ?? {}); };
+setInterval(render, 250);
+</script>
+</body>
+</html>
