@@ -7,7 +7,7 @@ cluster E11--><g id="cluster_E11"><a href="psysml:f2dfc3f4-40d6-4084-9227-f0f1f6
 cluster E14--><g id="cluster_E14"><a href="psysml:fbb484c6-4421-456a-986b-401efceccb73" target="_top" title="psysml:fbb484c6-4421-456a-986b-401efceccb73" xlink:actuate="onRequest" xlink:href="psysml:fbb484c6-4421-456a-986b-401efceccb73" xlink:show="new" xlink:title="psysml:fbb484c6-4421-456a-986b-401efceccb73" xlink:type="simple"><rect fill="#FFFFFF" height="74.86" id="E14" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="179" x="454.5" y="360.44"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="140" x="474" y="379.9732">tsdb: TimeSeriesStore</text><line style="stroke:#383838;stroke-width:1.0;" x1="454.5" x2="633.5" y1="388.0494" y2="388.0494"/></a></g><!--MD5=[3e4be939245ddbd2da6080b60acb37a8]
 cluster E17--><g id="cluster_E17"><a href="psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd" target="_top" title="psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd" xlink:actuate="onRequest" xlink:href="psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd" xlink:show="new" xlink:title="psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd" xlink:type="simple"><rect fill="#FFFFFF" height="88.72" id="E17" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="238" x="649.5" y="471.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="166" x="685.5" y="490.8332">analytics: AnalyticsService</text><line style="stroke:#383838;stroke-width:1.0;" x1="649.5" x2="887.5" y1="498.9094" y2="498.9094"/></a></g><!--MD5=[fff9a9dd1f029f5adabe173397837fc6]
 cluster E21--><g id="cluster_E21"><a href="psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27" target="_top" title="psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27" xlink:actuate="onRequest" xlink:href="psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27" xlink:show="new" xlink:title="psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27" xlink:type="simple"><rect fill="#FFFFFF" height="58" id="E21" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="150" x="466.5" y="706.74"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="91" x="496" y="726.2732">web: WebView</text><line style="stroke:#383838;stroke-width:1.0;" x1="466.5" x2="616.5" y1="734.3494" y2="734.3494"/></a></g><!--MD5=[2b498f8700fd69074bf9bb3cdfb8940b]
-cluster E23--><g id="cluster_E23"><a href="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" target="_top" title="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:actuate="onRequest" xlink:href="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:show="new" xlink:title="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:type="simple"><rect fill="#FFFFFF" height="58" id="E23" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="169" x="437.5" y="471.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="146" x="449" y="490.8332">dashboard: Dashboard</text><line style="stroke:#383838;stroke-width:1.0;" x1="437.5" x2="606.5" y1="498.9094" y2="498.9094"/></a></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="551.5" y="234.2532">^mqttOut: MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="607.5" y="207.72"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="494.5" y="344.9732">^mqttOut: MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="550.5" y="318.44"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="553.5" y="228.6438">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="607.5" y="243.72"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="170" x="325.5" y="580.5532">^dittoOut: DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="408.5" y="554.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="302.5" y="450.2238">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="356.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="484" y="691.2732">^api: TwinApiPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="664.74"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="166" x="454.5" y="574.9438">^dittoIn: ~DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="590.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="496.5" y="339.3638">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="550.5" y="354.44"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124" x="549.5" y="455.8332">^history: HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="609.5" y="429.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="654.5" y="450.2238">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="708.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="185" x="572" y="580.5532">^eventsOut: DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="662.5" y="554.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="592" y="450.2238">^historyIn: ~HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="661.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="126" x="474.5" y="685.6638">^apiIn: ~TwinApiPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="700.74"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="505" y="450.2238">^historyIn: ~HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="574.5" y="465.3"/><g><a href="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" target="_top" title="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:actuate="onRequest" xlink:href="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:show="new" xlink:title="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:type="simple"><rect fill="#FFFFFF" height="40" id="E25" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="173" x="211" y="141"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="162" x="216.5" y="160.5332">security: SecurityServices</text></a></g><g id="elem_E2"><path d="M6,6 L6,48.7031 L325,48.7031 L325,16 L315,6 L6,6 " fill="#FAFAFA" style="stroke:#181818;stroke-width:0.5;"/><path d="M315,6 L315,16 L325,16 L315,6 " fill="#FAFAFA" style="stroke:#181818;stroke-width:1.0;"/><a href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" target="_top" title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:actuate="onRequest" xlink:href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:show="new" xlink:title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:type="simple"><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="13" x="12" y="24.4951">@</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="281" x="25" y="24.4951">Платформа цифрового двійника лабораторного</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="74" x="12" y="40.8467">3D-принтера</text></g><!--MD5=[f23a504beb17692cf1ec401fb4a5a911]
+cluster E23--><g id="cluster_E23"><a href="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" target="_top" title="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:actuate="onRequest" xlink:href="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:show="new" xlink:title="psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3" xlink:type="simple"><rect fill="#FFFFFF" height="58" id="E23" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="169" x="437.5" y="471.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="146" x="449" y="490.8332">dashboard: Dashboard</text><line style="stroke:#383838;stroke-width:1.0;" x1="437.5" x2="606.5" y1="498.9094" y2="498.9094"/></a></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="598.5" y="203.7">^mqttOut: MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="607.5" y="207.72"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="544.5" y="314.4">^mqttOut: MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="550.5" y="318.44"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="557.5" y="295.7">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="607.5" y="243.72"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="170" x="256.5" y="550.0">^dittoOut: DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="408.5" y="554.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="306.5" y="517.3">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="356.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="488.0" y="660.7">^api: TwinApiPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="664.74"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="166" x="455.5" y="642.0">^dittoIn: ~DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="590.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="500.5" y="406.4">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="550.5" y="354.44"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124" x="503.5" y="425.3">^history: HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="609.5" y="429.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="658.5" y="517.3">^mqttIn: ~MqttPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="708.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="185" x="655.5" y="550.0">^eventsOut: DittoProtocolPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="662.5" y="554.02"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="655.5" y="533.3">^historyIn: ~HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="661.5" y="465.3"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="126" x="478.5" y="752.7">^apiIn: ~TwinApiPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="535.5" y="700.74"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="143" x="457.5" y="517.3">^historyIn: ~HistoryPort</text><rect fill="#FFFFFF" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="574.5" y="465.3"/><g><a href="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" target="_top" title="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:actuate="onRequest" xlink:href="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:show="new" xlink:title="psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d" xlink:type="simple"><rect fill="#FFFFFF" height="40" id="E25" rx="10" ry="10" style="stroke:#383838;stroke-width:1.5;" width="173" x="211" y="141"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="162" x="216.5" y="160.5332">security: SecurityServices</text></a></g><g id="elem_E2"><path d="M6,6 L6,48.7031 L325,48.7031 L325,16 L315,6 L6,6 " fill="#FAFAFA" style="stroke:#181818;stroke-width:0.5;"/><path d="M315,6 L315,16 L325,16 L315,6 " fill="#FAFAFA" style="stroke:#181818;stroke-width:1.0;"/><a href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" target="_top" title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:actuate="onRequest" xlink:href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:show="new" xlink:title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:type="simple"><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="13" x="12" y="24.4951">@</text></a><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="281" x="25" y="24.4951">Платформа цифрового двійника лабораторного</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="74" x="12" y="40.8467">3D-принтера</text></g><!--MD5=[f23a504beb17692cf1ec401fb4a5a911]
 link E2 to E1--><g id="link_E2_E1"><a href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" target="_top" title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:actuate="onRequest" xlink:href="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:show="new" xlink:title="psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29" xlink:type="simple"><path d="M165.5,49.05 C165.5,53.6 165.5,58.7102 165.5,64.1737 C165.5,66.9055 165.5,69.7257 165.5,72.6083 " fill="none" id="E2-E1" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></a></g><!--MD5=[1215d52114495cf35c63de9a53fffc82]
 link E4 to E7--><g id="link_E4_E7"><a href="psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128" target="_top" title="psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128" xlink:actuate="onRequest" xlink:href="psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128" xlink:show="new" xlink:title="psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128" xlink:type="simple"><path d="M613.5,219.74 C613.5,226.09 613.5,236.99 613.5,243.46 " fill="none" id="E4-E7" style="stroke:#181818;stroke-width:3.0;"/></a></g><!--MD5=[2f1affa2f9b946a245c11677681ac30c]
 link E6 to E10--><g id="link_E6_E10"><a href="psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35" target="_top" title="psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35" xlink:actuate="onRequest" xlink:href="psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35" xlink:show="new" xlink:title="psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35" xlink:type="simple"><path d="M550.29,325.74 C533.12,326.76 483.85,330.93 446.5,346.44 C413.71,360.05 380.5,355.94 380.5,391.44 C380.5,391.44 380.5,391.44 380.5,413.94 C380.5,433.66 370.38,455.5 365.31,465.19 " fill="none" id="E6-E10" style="stroke:#181818;stroke-width:3.0;"/></a></g><!--MD5=[621f88f9ffb948814441a4936f1b3f64]
@@ -18,64 +18,122 @@ link E19 to E13--><g id="link_E19_E13"><a href="psysml:96c10e72-5599-497d-9663-5
 link E16 to E20--><g id="link_E16_E20"><a href="psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346" target="_top" title="psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346" xlink:actuate="onRequest" xlink:href="psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346" xlink:show="new" xlink:title="psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346" xlink:type="simple"><path d="M621.7,439.14 C629.45,442.83 643,449.7 653.5,457.3 C656.72,459.63 660,462.64 662.57,465.17 " fill="none" id="E16-E20" style="stroke:#181818;stroke-width:3.0;"/></a></g><!--MD5=[bc29ab9e25d15b7cb9b2d6c1172f6e4a]
 link E16 to E24--><g id="link_E16_E24"><a href="psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4" target="_top" title="psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4" xlink:actuate="onRequest" xlink:href="psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4" xlink:show="new" xlink:title="psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4" xlink:type="simple"><path d="M610.34,441.32 C603.79,447.67 592.57,458.57 585.92,465.04 " fill="none" id="E16-E24" style="stroke:#181818;stroke-width:3.0;"/></a></g><!--MD5=[0dd2796cb779d493f325f340b5c34f46]
 link E12 to E22--><g id="link_E12_E22"><a href="psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d" target="_top" title="psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d" xlink:actuate="onRequest" xlink:href="psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d" xlink:show="new" xlink:title="psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d" xlink:type="simple"><path d="M541.5,676.76 C541.5,683.11 541.5,694.01 541.5,700.48 " fill="none" id="E12-E22" style="stroke:#181818;stroke-width:3.0;"/></a></g><!--MD5=[e4847253020276dfbbbbf2ff818e8291]
-@startuml
-skin sysmlbw
-skinparam monochrome true
-skinparam wrapWidth 300
-hide circle
-skinparam ranksep 10
-skinparam rectangle {
- backgroundColor<<block>> LightGreen
-}
-
-rec def "TwinPlatform" as E1  <<(T,blue) part  def>> [[psysml:3632d4db-b123-49f9-ba9a-503a2534468b ]] {
-rec usage "edge: EdgeGateway" as E3 [[psysml:0cfbc687-14e7-4d6f-89ea-d0b48474e15e ]] {
-portout "^mqttOut: MqttPort  " as E4  <<(T,blue) port>> [[psysml:58fc7f59-18c4-46ac-9b0d-a66f5dbf4177 ]] 
-}
-rec usage "broker: MqttBroker" as E5 [[psysml:9caf07ce-7770-422c-94cd-e5ac58cc162b ]] {
-portout "^mqttOut: MqttPort  " as E6  <<(T,blue) port>> [[psysml:81c4e30b-0be6-4d7f-b987-a066d53bbaff ]] 
-portin "^mqttIn: ~MqttPort  " as E7  <<(T,blue) port>> [[psysml:6023e1b9-bc05-4b37-ac4e-38d741f7e4fd ]] 
-}
-rec usage "dittoConn: DittoConnection" as E8 [[psysml:831ad51a-dcf1-4836-b682-011708fb6826 ]] {
-portout "^dittoOut: DittoProtocolPort  " as E9  <<(T,blue) port>> [[psysml:7aa2aa53-c800-429f-ada2-dd9f59d77e57 ]] 
-portin "^mqttIn: ~MqttPort  " as E10  <<(T,blue) port>> [[psysml:abdc9167-538d-49c7-8970-27ad808fcdd6 ]] 
-}
-rec usage "twin: TwinService" as E11 [[psysml:f2dfc3f4-40d6-4084-9227-f0f1f6f637e2 ]] {
-portout "^api: TwinApiPort  " as E12  <<(T,blue) port>> [[psysml:e294e8fc-d2e8-40b7-b3cb-14765881296d ]] 
-portin "^dittoIn: ~DittoProtocolPort  " as E13  <<(T,blue) port>> [[psysml:dfcbd1b6-36e2-4324-8b6b-4d084fbc9927 ]] 
-}
-rec usage "tsdb: TimeSeriesStore" as E14 [[psysml:fbb484c6-4421-456a-986b-401efceccb73 ]] {
-portin "^mqttIn: ~MqttPort  " as E15  <<(T,blue) port>> [[psysml:a94b205f-e0a4-4588-b26b-c1dc3ebe8571 ]] 
-portout "^history: HistoryPort  " as E16  <<(T,blue) port>> [[psysml:9de6750e-6420-48c3-8373-1e94b4a7d404 ]] 
-}
-rec usage "analytics: AnalyticsService" as E17 [[psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd ]] {
-portin "^mqttIn: ~MqttPort  " as E18  <<(T,blue) port>> [[psysml:0ce25fc5-5295-40f7-ac72-9fe441ce8ec4 ]] 
-portout "^eventsOut: DittoProtocolPort  " as E19  <<(T,blue) port>> [[psysml:2ebac12e-d63b-4dac-a8af-c7409a8d6858 ]] 
-portin "^historyIn: ~HistoryPort  " as E20  <<(T,blue) port>> [[psysml:63962908-d922-458f-b5b8-d9c893fcbe5a ]] 
-}
-rec usage "web: WebView" as E21 [[psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27 ]] {
-portin "^apiIn: ~TwinApiPort  " as E22  <<(T,blue) port>> [[psysml:dcb7f73f-de8e-414f-ba78-9d62b95bbf96 ]] 
-}
-rec usage "dashboard: Dashboard" as E23 [[psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3 ]] {
-portin "^historyIn: ~HistoryPort  " as E24  <<(T,blue) port>> [[psysml:c81f3b59-2e76-4e03-abec-4164a7b314a7 ]] 
-}
-rec usage "security: SecurityServices" as E25 [[psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d ]] {
-}
-}
-note as E2
-[[psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29 @]]Платформа цифрового двійника лабораторного 3D-принтера
-end note 
-E2 .. E1 [[psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29 ]] 
-E4 -[thickness=3]- E7 [[psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128 ]] 
-E6 -[thickness=3]- E10 [[psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35 ]] 
-E6 -[thickness=3]- E15 [[psysml:f7ced2c4-e335-4e67-aeea-daca91f89176 ]] 
-E6 -[thickness=3]- E18 [[psysml:29a1419b-99ea-4393-af7c-9bcc6c03a324 ]] 
-E9 -[thickness=3]- E13 [[psysml:b2d12dba-445c-45cf-a77d-b2c3f1484176 ]] 
-E19 -[thickness=3]- E13 [[psysml:96c10e72-5599-497d-9663-53ef90d7e793 ]] 
-E16 -[thickness=3]- E20 [[psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346 ]] 
-E16 -[thickness=3]- E24 [[psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4 ]] 
-E12 -[thickness=3]- E22 [[psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d ]] 
-@enduml
+@startuml
+
+skin sysmlbw
+
+skinparam monochrome true
+
+skinparam wrapWidth 300
+
+hide circle
+
+skinparam ranksep 10
+
+skinparam rectangle {
+
+ backgroundColor<<block>> LightGreen
+
+}
+
+
+
+rec def "TwinPlatform" as E1  <<(T,blue) part  def>> [[psysml:3632d4db-b123-49f9-ba9a-503a2534468b ]] {
+
+rec usage "edge: EdgeGateway" as E3 [[psysml:0cfbc687-14e7-4d6f-89ea-d0b48474e15e ]] {
+
+portout "^mqttOut: MqttPort  " as E4  <<(T,blue) port>> [[psysml:58fc7f59-18c4-46ac-9b0d-a66f5dbf4177 ]] 
+
+}
+
+rec usage "broker: MqttBroker" as E5 [[psysml:9caf07ce-7770-422c-94cd-e5ac58cc162b ]] {
+
+portout "^mqttOut: MqttPort  " as E6  <<(T,blue) port>> [[psysml:81c4e30b-0be6-4d7f-b987-a066d53bbaff ]] 
+
+portin "^mqttIn: ~MqttPort  " as E7  <<(T,blue) port>> [[psysml:6023e1b9-bc05-4b37-ac4e-38d741f7e4fd ]] 
+
+}
+
+rec usage "dittoConn: DittoConnection" as E8 [[psysml:831ad51a-dcf1-4836-b682-011708fb6826 ]] {
+
+portout "^dittoOut: DittoProtocolPort  " as E9  <<(T,blue) port>> [[psysml:7aa2aa53-c800-429f-ada2-dd9f59d77e57 ]] 
+
+portin "^mqttIn: ~MqttPort  " as E10  <<(T,blue) port>> [[psysml:abdc9167-538d-49c7-8970-27ad808fcdd6 ]] 
+
+}
+
+rec usage "twin: TwinService" as E11 [[psysml:f2dfc3f4-40d6-4084-9227-f0f1f6f637e2 ]] {
+
+portout "^api: TwinApiPort  " as E12  <<(T,blue) port>> [[psysml:e294e8fc-d2e8-40b7-b3cb-14765881296d ]] 
+
+portin "^dittoIn: ~DittoProtocolPort  " as E13  <<(T,blue) port>> [[psysml:dfcbd1b6-36e2-4324-8b6b-4d084fbc9927 ]] 
+
+}
+
+rec usage "tsdb: TimeSeriesStore" as E14 [[psysml:fbb484c6-4421-456a-986b-401efceccb73 ]] {
+
+portin "^mqttIn: ~MqttPort  " as E15  <<(T,blue) port>> [[psysml:a94b205f-e0a4-4588-b26b-c1dc3ebe8571 ]] 
+
+portout "^history: HistoryPort  " as E16  <<(T,blue) port>> [[psysml:9de6750e-6420-48c3-8373-1e94b4a7d404 ]] 
+
+}
+
+rec usage "analytics: AnalyticsService" as E17 [[psysml:c18b8e0c-a551-43f9-bffb-f2349c36fefd ]] {
+
+portin "^mqttIn: ~MqttPort  " as E18  <<(T,blue) port>> [[psysml:0ce25fc5-5295-40f7-ac72-9fe441ce8ec4 ]] 
+
+portout "^eventsOut: DittoProtocolPort  " as E19  <<(T,blue) port>> [[psysml:2ebac12e-d63b-4dac-a8af-c7409a8d6858 ]] 
+
+portin "^historyIn: ~HistoryPort  " as E20  <<(T,blue) port>> [[psysml:63962908-d922-458f-b5b8-d9c893fcbe5a ]] 
+
+}
+
+rec usage "web: WebView" as E21 [[psysml:f9d58d20-7e58-46c6-8fb7-41254c9a4a27 ]] {
+
+portin "^apiIn: ~TwinApiPort  " as E22  <<(T,blue) port>> [[psysml:dcb7f73f-de8e-414f-ba78-9d62b95bbf96 ]] 
+
+}
+
+rec usage "dashboard: Dashboard" as E23 [[psysml:7a3d4a60-c2e2-4507-8a54-070075c713e3 ]] {
+
+portin "^historyIn: ~HistoryPort  " as E24  <<(T,blue) port>> [[psysml:c81f3b59-2e76-4e03-abec-4164a7b314a7 ]] 
+
+}
+
+rec usage "security: SecurityServices" as E25 [[psysml:7a564e65-29e6-4ecb-81a6-e97c73c1042d ]] {
+
+}
+
+}
+
+note as E2
+
+[[psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29 @]]Платформа цифрового двійника лабораторного 3D-принтера
+
+end note 
+
+E2 .. E1 [[psysml:3289b04c-f9c4-4e4c-8c1f-62887f87dd29 ]] 
+
+E4 -[thickness=3]- E7 [[psysml:8dab22c8-42ea-45d1-bcbe-db0f5ee6d128 ]] 
+
+E6 -[thickness=3]- E10 [[psysml:06c68c88-f1db-4d25-b998-8f19c0b06c35 ]] 
+
+E6 -[thickness=3]- E15 [[psysml:f7ced2c4-e335-4e67-aeea-daca91f89176 ]] 
+
+E6 -[thickness=3]- E18 [[psysml:29a1419b-99ea-4393-af7c-9bcc6c03a324 ]] 
+
+E9 -[thickness=3]- E13 [[psysml:b2d12dba-445c-45cf-a77d-b2c3f1484176 ]] 
+
+E19 -[thickness=3]- E13 [[psysml:96c10e72-5599-497d-9663-53ef90d7e793 ]] 
+
+E16 -[thickness=3]- E20 [[psysml:5f8bbc14-0bcb-4d02-bf1f-d792a2474346 ]] 
+
+E16 -[thickness=3]- E24 [[psysml:b53a4b3d-5e4d-46b4-a850-465d6c245cc4 ]] 
+
+E12 -[thickness=3]- E22 [[psysml:467380a0-d846-4fbd-9de6-14dcbcaa282d ]] 
+
+@enduml
+
 
 PlantUML version 1.2022.7(Mon Aug 22 20:01:30 EEST 2022)
 (EPL source distribution)
